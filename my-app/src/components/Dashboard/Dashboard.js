@@ -6,21 +6,17 @@ import OrderCard from './OrderCard';
 
 // Dữ liệu giả cho Stat Cards
 const statData = [
-  { title: 'Total Orders', value: 75, percentage: '+5 (30 days)' },
-  { title: 'Total Delivered', value: 357, percentage: '-4 (30 days)' },
-  { title: 'Total Cancelled', value: 65, percentage: '-1 (30 days)' },
-  { title: 'Total Revenue', value: 128, percentage: '+2 (30 days)', isRevenue: true },
 ];
 
-// Dữ liệu giả cho Order Cards
+// Dữ liệu giả cho Order Cards (ĐÃ THÊM customerAvatarUrl khác nhau cho mỗi order)
 const orderData = [
-  { id: 1123, status: 'delivered', date: '28/11/24', time: '12:00', name: 'Name', total: 40.00, avatar: '...', highlighted: false },
-  { id: 1180, status: 'delivered', date: '28/11/24', time: '12:00', name: 'Name', total: 40.00, avatar: '...', highlighted: false },
+  { id: 1123, status: 'delivered', date: '28/11/24', time: '12:00', name: 'Khách 1', total: 40.00, customerAvatarUrl: 'https://i.pravatar.cc/150?img=21', highlighted: false },
+  { id: 1180, status: 'delivered', date: '28/11/24', time: '12:00', name: 'Khách 2', total: 40.00, customerAvatarUrl: 'https://i.pravatar.cc/150?img=22', highlighted: false },
   // Dòng highlight trong ảnh
-  { id: 1124, status: 'in progress', date: '28/11/24', time: '12:00', name: 'Name', total: 40.00, avatar: '...', highlighted: true }, 
-  { id: 1125, status: 'in progress', date: '28/11/24', time: '12:00', name: 'Name', total: 40.00, avatar: '...', highlighted: false },
-  { id: 1126, status: 'in progress', date: '28/11/24', time: '12:00', name: 'Name', total: 40.00, avatar: '...', highlighted: false },
-  { id: 1127, status: 'in progress', date: '28/11/24', time: '12:00', name: 'Name', total: 40.00, avatar: '...', highlighted: false },
+  { id: 1124, status: 'in progress', date: '28/11/24', time: '12:00', name: 'Khách 3', total: 40.00, customerAvatarUrl: 'https://i.pravatar.cc/150?img=23', highlighted: true }, 
+  { id: 1125, status: 'in progress', date: '28/11/24', time: '12:00', name: 'Khách 4', total: 40.00, customerAvatarUrl: 'https://i.pravatar.cc/150?img=24', highlighted: false },
+  { id: 1126, status: 'in progress', date: '28/11/24', time: '12:00', name: 'Khách 5', total: 40.00, customerAvatarUrl: 'https://i.pravatar.cc/150?img=25', highlighted: false },
+  { id: 1127, status: 'in progress', date: '28/11/24', time: '12:00', name: 'Khách 6', total: 40.00, customerAvatarUrl: 'https://i.pravatar.cc/150?img=26', highlighted: false },
 ];
 
 const Dashboard = () => {
@@ -32,7 +28,7 @@ const Dashboard = () => {
   return (
     <div className={styles.dashboard}>
       
-      {/*  HEADER COMPONENT */}
+      {/* HEADER COMPONENT */}
       <Header
         title="Dashboard"
         subtitle="Hi,ADMIN . Welcome back!"
@@ -50,13 +46,13 @@ const Dashboard = () => {
       {/* DANH SÁCH ĐƠN HÀNG */}
       <section className={styles.recentOrders}>
         <div className={styles.ordersHeader}>
-          {/* Nút filter Order nằm ở bên trái, không nằm trong Header chung */}
           <button className={styles.filterButton}>Filter Order</button>
         </div>
         
         <div className={styles.ordersList}>
           {orderData.map((order) => (
-            <OrderCard key={order.id} order={order} />
+            // Truyền Order object xuống OrderCard
+            <OrderCard key={order.id} order={order} /> 
           ))}
         </div>
       </section>

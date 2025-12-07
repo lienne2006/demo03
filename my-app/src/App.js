@@ -1,20 +1,44 @@
 import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, useNavigate, Outlet, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useNavigate, Outlet, Link, Navigate } from 'react-router-dom';
 
 // === IMPORT CÁC COMPONENTS CỦA BẠN ===
 import Dashboard from './components/Dashboard/Dashboard';
 import CustomerReview from './components/CustomerReview/CustomerReview';
-import Sidebar from './components/Layout/Sidebar';
+// Đổi đường dẫn nếu cần thiết, ví dụ:
+import Sidebar from './components/Layout/Sidebar'; 
 
 // Components Inventory
 import InventoryDashboard from './components/Inventory/InventoryDashboard/InventoryDashboard';
 import AddNewInventory from './components/Inventory/AddNewInventory/AddNewInventory'; 
+//Conponent Báo cáo tồn kho giả định
+import CustomerFeedbackPage from './components/Feedback/CustomerFeedbackPage';
 // === CSS ===
 import styles from './App.module.css';
 import './App.global.css'; 
 // Component giả định
 const StockReport = () => <h1>Báo cáo Tồn Kho</h1>;
 
+// --- COMPONENT MỚI ---
+const LoginPage = ({ onLogin }) => (
+    <div style={{ padding: '50px', textAlign: 'center' }}>
+        <h1>Trang Đăng Nhập</h1>
+        <p>Đây là trang Đăng nhập. Sau khi Log out, bạn sẽ được chuyển về đây.</p>
+        <button onClick={onLogin} style={{ padding: '10px 20px', fontSize: '16px' }}>
+            Đăng nhập (Demo)
+        </button>
+    </div>
+);
+
+const ProfilePage = () => (
+    <div style={{ padding: '50px', border: '1px solid #ccc', margin: '20px' }}>
+        <h2>📝 Thông tin Tài khoản Admin</h2>
+        <p><strong>Email:</strong> admin@example.com</p>
+        <p><strong>Role:</strong> Super Admin</p>
+        <p><strong>Cập nhật gần nhất:</strong> 2025-12-07</p>
+        <Link to="/">Quay lại Dashboard</Link>
+    </div>
+);
+// --- HẾT COMPONENT MỚI ---
 
 
 // --- DỮ LIỆU SIDEBAR CHO LAYOUT ROMDOL ---
@@ -73,18 +97,20 @@ function InventorySubLayout() {
 // ******************************************************
 // COMPONENT 2: DASHBOARD LAYOUT (Cấp cao nhất - Luôn có Sidebar)
 // ******************************************************
-function DashboardLayout({ sidebarItems, LogoText, TitleText }) {
+// Thêm user và onLogout vào props
+function DashboardLayout({ sidebarItems, LogoText, TitleText, user, onLogout }) { 
     return (
         <div className={styles.appContainer}>
-            {/* SIDEBAR LUÔN HIỂN THỊ */}
+            {/* Truyền thêm user và onLogout vào Sidebar */}
             <Sidebar
                 logo={LogoText}
                 title={TitleText}
                 items={sidebarItems} 
+                user={user} 
+                onLogout={onLogout} 
             />
             
             <main className={styles.mainContent}>
-                {/* <Outlet> hiển thị nội dung thay đổi theo Route/Layout */}
                 <Outlet /> 
             </main>
         </div>
@@ -97,11 +123,21 @@ function DashboardLayout({ sidebarItems, LogoText, TitleText }) {
 // ******************************************************
 function LayoutManager() {
     const [layout, setLayout] = useState('romdol');
+    const [isLoggedIn, setIsLoggedIn] = useState(true); // Thêm State đăng nhập
     const navigate = useNavigate();
 
     const currentSidebarItems = layout === 'romdol' ? sidebarItemsRomdol : sidebarItemsKFC;
     const currentLogo = layout === 'romdol' ? 'Romdol.' : 'KFC Logo';
     const currentTitle = layout === 'romdol' ? 'Modern Admin Dashboard' : 'KFC Review Panel';
+
+    // Thông tin người dùng giả định
+    const currentUser = {
+        email: "admin@example.com",
+        // 🎯 ẢNH AVATAR DÙNG CHO PHẦN FOOTER (Khu vực tài khoản)
+        avatarUrl: "https://i.pinimg.com/736x/51/28/ae/5128ae9b2af0eb5e8786dbced97d568d.jpg", 
+        // 🎯 ẢNH AVATAR DÙNG CHO PHẦN HEADER (Logo)
+        headerAvatarUrl: "https://i.pinimg.com/736x/f1/92/4f/f1924f85cf987302f5ae3c9f93922f2f.jpg"
+    };
 
     const handleToggleLayout = () => {
         const newLayout = layout === 'romdol' ? 'kfc' : 'romdol';
@@ -109,27 +145,64 @@ function LayoutManager() {
         navigate('/', { replace: true });
     };
 
+    // --- HÀM XỬ LÝ ĐĂNG NHẬP/ĐĂNG XUẤT ---
+    const handleLogin = () => {
+        setIsLoggedIn(true);
+        navigate('/', { replace: true });
+    };
+
+    const handleLogout = () => {
+        setIsLoggedIn(false);
+        // Có thể xóa token/session ở đây
+        navigate('/login', { replace: true });
+    };
+    // ----------------------------------------
+
+    // Component dùng để bảo vệ các route yêu cầu đăng nhập
+    const ProtectedRoute = ({ children }) => {
+        if (!isLoggedIn) {
+            return <Navigate to="/login" replace />;
+        }
+        return children;
+    };
+
+
     return (
         <>
             <Routes>
-                {/* ROUTE BỌC: Tất cả các trang bên dưới đều có Sidebar Chính */}
+                {/* 🎯 ROUTE ĐĂNG NHẬP (Không cần Sidebar) 🎯 */}
+                <Route path="/login" element={<LoginPage onLogin={handleLogin} />} />
+                
+                {/* ROUTE BỌC: Tất cả các trang bên dưới đều có Sidebar Chính (Yêu cầu đăng nhập) */}
                 <Route 
                     path="/" 
-                    element={<DashboardLayout sidebarItems={currentSidebarItems} LogoText={currentLogo} TitleText={currentTitle} />}
+                    element={
+                        <ProtectedRoute>
+                            <DashboardLayout 
+                                sidebarItems={currentSidebarItems} 
+                                LogoText={currentLogo} 
+                                TitleText={currentTitle}
+                                user={currentUser} // Truyền thông tin user
+                                onLogout={handleLogout} // Truyền hàm log out
+                            />
+                        </ProtectedRoute>
+                    }
                 >
                     {/* Tuyến đường con được render bên trong <Outlet> của DashboardLayout */}
+                    
+                    {/* 🎯 ROUTE PROFILE (Nằm trong Layout chính) 🎯 */}
+                    <Route path="profile" element={<ProfilePage />} /> 
+
                     {layout === 'romdol' ? (
                         <>
                             {/* index = / (Trang chủ Romdol) */}
                             <Route index element={<Dashboard />} /> 
                             <Route path="orders" element={<div>Trang Quản lý đơn hàng</div>} />
                             
-                            {/* 🎯 TRANG ADD NEW VỚI SIDEBAR CHÍNH 🎯 
-                                Route này độc lập, bỏ qua InventorySubLayout.
-                            */}
+                            {/* 🎯 TRANG ADD NEW VỚI SIDEBAR CHÍNH 🎯 */}
                             <Route path="inventory/add-new" element={<AddNewInventory />} />
                             
-                            {/* CẤU TRÚC LAYOUT INVENTORY SUB-MENU (Bao gồm Dashboard/Report) */}
+                            {/* CẤU TRÚC LAYOUT INVENTORY SUB-MENU */}
                             <Route path="inventory" element={<InventorySubLayout />}>
                                 {inventorySubMenuItems.map((item, index) => (
                                     <Route 
@@ -140,7 +213,8 @@ function LayoutManager() {
                                 ))}
                             </Route>
 
-                            <Route path="feedback" element={<div>Phản hồi của khách hàng (Romdol)</div>} />
+                            {/* ĐÃ CHỈNH SỬA: Sử dụng CustomerFeedbackPage */}
+                            <Route path="feedback" element={<CustomerFeedbackPage />} />
                             <Route path="*" element={<h1>404 - Trang Romdol không tồn tại</h1>} />
                         </>
                     ) : (
@@ -155,14 +229,16 @@ function LayoutManager() {
                 </Route>
             </Routes>
             
-            {/* Nút Toggle Layout */}
-            <button
-                className={styles.toggleButton}
-                onClick={handleToggleLayout}
-                style={{ position: 'fixed', bottom: '20px', right: '20px', zIndex: 1000 }}
-            >
-                Toggle Layout ({layout === 'romdol' ? 'Romdol' : 'KFC'})
-            </button>
+            {/* Nút Toggle Layout (Chỉ hiển thị khi đã đăng nhập) */}
+            {isLoggedIn && (
+                <button
+                    className={styles.toggleButton}
+                    onClick={handleToggleLayout}
+                    style={{ position: 'fixed', bottom: '20px', right: '20px', zIndex: 1000 }}
+                >
+                    Toggle Layout ({layout === 'romdol' ? 'Romdol' : 'KFC'})
+                </button>
+            )}
         </>
     );
 }

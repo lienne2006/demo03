@@ -71,3 +71,86 @@
   margin-right: 15px;
   font-size: 20px;
 }
+.userAccount {
+  position: absolute; /* Đặt ở vị trí cố định */
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 30px;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  background-color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.userAccount:hover {
+  background-color: #f7f7f7;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 15px;
+  object-fit: cover; /* Đảm bảo ảnh vừa vặn */
+}
+
+.userInfo {
+  flex-grow: 1;
+}
+
+.userEmail {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+  margin: 0;
+}
+
+.userStatus {
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}
+
+/* Dropdown menu cho Profile và Log out */
+.userMenu {
+  position: absolute;
+  bottom: 100%; /* Hiện lên trên khu vực tài khoản */
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  z-index: 10;
+  display: none; /* Mặc định ẩn */
+}
+
+.userAccount.open .userMenu {
+  display: block; /* Hiện khi có class 'open' */
+}
+
+.userMenu li a {
+  display: block;
+  padding: 10px 30px;
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+}
+
+.userMenu li a:hover {
+  background-color: #f0f8ff;
+  color: #007bff;
+}
+.headerAvatar {
+  width: 70px; /* Kích thước lớn hơn */
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px; /* Khoảng cách với title bên dưới */
+  border: 3px solid #007bff; /* Viền màu xanh nổi bật */
+}

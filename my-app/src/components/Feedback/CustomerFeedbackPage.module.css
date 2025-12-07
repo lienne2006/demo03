@@ -1,0 +1,117 @@
+/* src/components/Feedback/CustomerFeedbackPage.module.css */
+
+.feedbackPage {
+  padding: 30px;
+  background-color: #f4f5f9; /* Nền nhẹ nhàng */
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+}
+
+.filter select {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* --- Summary Cards --- */
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.summaryCard {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid; /* Dùng để thêm màu sắc nổi bật */
+}
+
+.summaryHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.summaryIcon {
+  width: 25px;
+  height: 25px;
+  margin-right: 15px;
+  opacity: 0.7;
+}
+
+.summaryValue {
+  font-size: 36px;
+  font-weight: 800;
+  color: #333;
+}
+
+.summaryTitle {
+  font-size: 14px;
+  color: #888;
+  font-weight: 500;
+}
+
+/* --- Reviews List --- */
+
+.reviewsListContainer {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.reviewsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.reviewsHeader h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #555;
+  margin: 0;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.sort select {
+  margin-left: 10px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+.reviewsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 cột như trong hình */
+  gap: 30px 50px;
+}

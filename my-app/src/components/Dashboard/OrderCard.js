@@ -1,8 +1,9 @@
 import React from 'react';
 import styles from './OrderCard.module.css';
 
+// Destructure thêm customerAvatarUrl
 const OrderCard = ({ order }) => {
-  const { id, status, date, time, name, total, highlighted } = order;
+  const { id, status, date, time, name, total, highlighted, customerAvatarUrl } = order;
 
   const statusClass = status === 'delivered' 
     ? styles.delivered 
@@ -11,9 +12,13 @@ const OrderCard = ({ order }) => {
   return (
     <div className={`${styles.card} ${highlighted ? styles.highlighted : ''}`}>
       <div className={styles.left}>
-        {/*  <img src={avatar} alt={name} className={styles.avatar} /> */}
+        {/* 🎯 THAY THẾ PLACEHOLDER BẰNG THẺ IMG CHỨA AVATAR KHÁCH HÀNG */}
         <div className={styles.avatarPlaceholder}>
-          {}
+          <img 
+            src={customerAvatarUrl} // Sử dụng URL avatar riêng của khách hàng
+            alt={name} 
+            className={styles.avatarImage} // Class mới để fill container
+          />
         </div>
         <div className={styles.info}>
           <div className={`${styles.status} ${statusClass}`}>{status}</div>
